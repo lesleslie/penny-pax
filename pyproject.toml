@@ -1,0 +1,142 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "penny-pax"
+version = "0.0.0"
+description = "Penny: the operator launcher, custom plugins, and home environment for pydantic-ai-pax (project stub and PyPI name reservation)"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.15"
+authors = [
+    { name = "Les Leslie", email = "les@wedgwoodwebworks.com" },
+]
+maintainers = [
+    { name = "Les Leslie", email = "les@wedgwoodwebworks.com" },
+]
+keywords = ["pax", "penny", "pydantic-ai", "launcher", "plugins", "tui"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: User Interfaces",
+]
+dependencies = []
+
+[project.scripts]
+penny-pax = "penny_pax.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lesleslie/penny-pax"
+Documentation = "https://github.com/lesleslie/penny-pax#readme"
+Repository = "https://github.com/lesleslie/penny-pax"
+Issues = "https://github.com/lesleslie/penny-pax/issues"
+
+[dependency-groups]
+dev = [
+    "crackerjack>=0.96.7",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+    "pytest-cov>=7.1.0",
+    "pytest-timeout>=2.4.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["penny_pax"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/.venv",
+    "/.pytest_cache",
+    "/.ruff_cache",
+    "/.crackerjack",
+    "/.coverage",
+    "/.coverage.*",
+    "/coverage.json",
+    "/complexipy*.json",
+    "/htmlcov",
+    "/dist",
+    "/build",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+timeout = 600
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "--cov=penny_pax",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=html:htmlcov",
+    "--cov-report=json",
+    "--strict-markers",
+    "--strict-config",
+    "-ra",
+    "--tb=short",
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow tests (>2s)",
+    "benchmark: Benchmark tests (deferred)",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["penny_pax"]
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+    "*/__init__.py",
+    "*/__main__.py",
+]
+
+[tool.coverage.report]
+exclude_also = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "@abstractmethod",
+]
+
+[tool.bandit]
+target = ["penny_pax"]
+skips = ["B101", "B110", "B112", "B404", "B603", "B607"]
+exclude_dirs = ["tests"]
+
+[tool.creosote]
+paths = ["penny_pax"]
+deps-file = "pyproject.toml"
+exclude-deps = [
+    "hatchling",
+    "crackerjack",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-timeout",
+    "ruff",
+]
+
+[tool.ty]
+src = { include = ["penny_pax/**/*.py"] }
+
+[tool.complexipy]
+default_pattern = "**/*.py"
+exclude_patterns = [
+    "tests/**",
+]
+max_complexity = 15
