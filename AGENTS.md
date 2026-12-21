@@ -8,11 +8,10 @@ as they import, the drop-in plugins (`penny.py`, `run_summary.py`,
 `harness_hooks.py`, `minimax.py`, `preamble.py`), and the home environment
 (`~/.local/bin/penny-pax` shim, `spinners.json`, `~/.config/pydantic-ai-pax/hooks/`).
 
-The installed launcher shim and script were renamed from `penny` /
-`penny-launch.py` to `penny-pax` / `penny-pax-launch.py`, and the launcher's
-Pax branding now reads `penny-pax` (command) and `Penny Pax` (display name).
-The tracked Mahavishnu source still uses the old `penny-launch.py` name until
-the home-asset reconciliation lands.
+The launcher shim and script are `penny-pax` / `penny-pax-launch.py`, and the
+launcher's Pax branding reads `penny-pax` (command) and `Penny Pax` (display
+name). Mahavishnu's tracked `.pax/home-assets/` was renamed and reconciled to
+match on 2026-12-21; `publish_home_assets.py --check` reports a clean match.
 
 Today the repository is a stub: it reserves the `penny-pax` PyPI name with a
 `0.0.0` distribution and pre-arranges the package layout. The assets are still

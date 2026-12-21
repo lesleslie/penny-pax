@@ -23,7 +23,7 @@ install.
 
 | Area | Package | Source today (Mahavishnu) |
 |---|---|---|
-| Launcher | `penny_pax.launcher` | `.pax/home-assets/pax/penny-launch.py` (tracked name pending rename) → `~/.local/bin/penny-pax-launch.py` |
+| Launcher | `penny_pax.launcher` | `.pax/home-assets/pax/penny-pax-launch.py` → `~/.local/bin/penny-pax-launch.py` |
 | Plugins | `penny_pax.plugins` | `.pax/home-assets/pax/plugins/{penny,run_summary,harness_hooks,minimax,preamble}.py` → `~/.config/pydantic-ai-pax/plugins/` |
 | Environment | `penny_pax.environment` | `~/.local/bin/penny-pax` shim, `spinners.json`, `hooks/`, and the home-asset manifest/publisher |
 

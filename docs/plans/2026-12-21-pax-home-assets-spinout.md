@@ -17,7 +17,7 @@ Source of truth today is Mahavishnu's `.pax/home-assets/` (see its
 
 | Mahavishnu source | Home destination today | Planned penny-pax home |
 |---|---|---|
-| `.pax/home-assets/pax/penny-launch.py` | `~/.local/bin/penny-pax-launch.py` | `penny_pax.launcher` + data file / generated shim |
+| `.pax/home-assets/pax/penny-pax-launch.py` | `~/.local/bin/penny-pax-launch.py` | `penny_pax.launcher` + data file / generated shim |
 | `.pax/home-assets/pax/plugins/penny.py` | `~/.config/pydantic-ai-pax/plugins/penny.py` | `penny_pax.plugins` |
 | `.pax/home-assets/pax/plugins/run_summary.py` | `~/.config/pydantic-ai-pax/plugins/run_summary.py` | `penny_pax.plugins` |
 | `.pax/home-assets/pax/plugins/harness_hooks.py` | `~/.config/pydantic-ai-pax/plugins/harness_hooks.py` | `penny_pax.plugins` |
@@ -32,19 +32,20 @@ Source of truth today is Mahavishnu's `.pax/home-assets/` (see its
 Mahavishnu keeps the global assets in the same directory (`AGENTS.md`,
 `agents/`, `skills/`); those are not part of this spin-out.
 
-On 2026-12-21 the live home launcher was renamed `penny` → `penny-pax` and
+On 2026-12-21 the home launcher was renamed `penny` → `penny-pax` and
 `penny-launch.py` → `penny-pax-launch.py`, with the launcher's Pax rebrand
-switched to `Penny Pax` and its command name to `penny-pax`. The tracked
-Mahavishnu source still carries the old filename and awaits the drift
-reconciliation in slice 1.
+switched to `Penny Pax` and its command name to `penny-pax`. Mahavishnu's
+tracked `.pax/home-assets/pax/penny-pax-launch.py`, manifest, and READMEs were
+renamed and reconciled to match the live launcher, so
+`publish_home_assets.py --check` reports a clean match.
 
 ## Slices
 
-1. **Reconcile drift first.** The tracked Pax assets drift from the installed
-   copies (`run_summary.py`, `penny-launch.py`, `hooks.json` have home-only
-   features). Run `uv run python scripts/publish_home_assets.py --check` in
-   Mahavishnu and reconcile before moving anything (tracked in Mahavishnu plan
-   `docs/plans/2026-12-20-pax-constellation-layout.md`, Phase 0 task 8).
+1. **Reconcile drift first.** Done 2026-12-21: the tracked Pax assets were
+   reconciled with the installed copies (including the prompt-pets work and the
+   Penny Pax rebrand) and the launcher was renamed to `penny-pax-launch.py`;
+   `uv run python scripts/publish_home_assets.py --check` in Mahavishnu reports
+   a clean match.
 2. **Move the package code.** Bring the launcher and plugins into
    `penny_pax.launcher` / `penny_pax.plugins` with tests that compile and
    import-check them without a live Pax install (the README smoke check).
