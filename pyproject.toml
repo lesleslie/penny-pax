@@ -121,15 +121,6 @@ exclude_dirs = ["tests"]
 [tool.creosote]
 paths = ["penny_pax"]
 deps-file = "pyproject.toml"
-exclude-deps = [
-    "hatchling",
-    "crackerjack",
-    "pytest",
-    "pytest-asyncio",
-    "pytest-cov",
-    "pytest-timeout",
-    "ruff",
-]
 
 [tool.ty]
 src = { include = ["penny_pax/**/*.py"] }
