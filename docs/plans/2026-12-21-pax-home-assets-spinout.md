@@ -17,7 +17,7 @@ Source of truth today is Mahavishnu's `.pax/home-assets/` (see its
 
 | Mahavishnu source | Home destination today | Planned penny-pax home |
 |---|---|---|
-| `.pax/home-assets/pax/penny-launch.py` | `~/.local/bin/penny-launch.py` | `penny_pax.launcher` + data file / generated shim |
+| `.pax/home-assets/pax/penny-launch.py` | `~/.local/bin/penny-pax-launch.py` | `penny_pax.launcher` + data file / generated shim |
 | `.pax/home-assets/pax/plugins/penny.py` | `~/.config/pydantic-ai-pax/plugins/penny.py` | `penny_pax.plugins` |
 | `.pax/home-assets/pax/plugins/run_summary.py` | `~/.config/pydantic-ai-pax/plugins/run_summary.py` | `penny_pax.plugins` |
 | `.pax/home-assets/pax/plugins/harness_hooks.py` | `~/.config/pydantic-ai-pax/plugins/harness_hooks.py` | `penny_pax.plugins` |
@@ -26,11 +26,17 @@ Source of truth today is Mahavishnu's `.pax/home-assets/` (see its
 | `.pax/home-assets/pax/spinners.json` | `~/.config/pydantic-ai-pax/spinners.json` | `penny_pax.environment` data |
 | `.pax/home-assets/pax/hooks/` | `~/.config/pydantic-ai-pax/hooks/` | `penny_pax.environment` data |
 | `scripts/publish_home_assets.py` (Pax portion) + `manifest.json` | publisher | `penny_pax.environment` publisher |
-| `~/.local/bin/penny` (untracked shell shim) | `~/.local/bin/penny` | tracked shim source, installed by the publisher |
+| `~/.local/bin/penny-pax` (untracked shell shim, formerly `penny`) | `~/.local/bin/penny-pax` | tracked shim source, installed by the publisher |
 | `~/.config/pydantic-ai-pax/penny-splash/frames.json` (runtime, untracked) | runtime state | remains runtime state, generated not tracked |
 
 Mahavishnu keeps the global assets in the same directory (`AGENTS.md`,
 `agents/`, `skills/`); those are not part of this spin-out.
+
+On 2026-12-21 the live home launcher was renamed `penny` → `penny-pax` and
+`penny-launch.py` → `penny-pax-launch.py`, with the launcher's Pax rebrand
+switched to `Penny Pax` and its command name to `penny-pax`. The tracked
+Mahavishnu source still carries the old filename and awaits the drift
+reconciliation in slice 1.
 
 ## Slices
 

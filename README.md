@@ -15,16 +15,17 @@ install.
 > plugins and environment still live in Mahavishnu
 > (`.pax/home-assets/pax/`) and will be spun out here — see
 > [`docs/plans/2026-12-21-pax-home-assets-spinout.md`](docs/plans/2026-12-21-pax-home-assets-spinout.md).
-> Until then `penny` remains the existing home-directory shim; this
-> package's only console script is `penny-pax`, which prints a stub notice.
+> Until then the live launcher is `~/.local/bin/penny-pax-launch.py`, run
+> through the `~/.local/bin/penny-pax` shim; this package's only console
+> script is also `penny-pax`, which prints a stub notice.
 
 ## Planned contents
 
 | Area | Package | Source today (Mahavishnu) |
 |---|---|---|
-| Launcher | `penny_pax.launcher` | `.pax/home-assets/pax/penny-launch.py` → `~/.local/bin/penny-launch.py` |
+| Launcher | `penny_pax.launcher` | `.pax/home-assets/pax/penny-launch.py` (tracked name pending rename) → `~/.local/bin/penny-pax-launch.py` |
 | Plugins | `penny_pax.plugins` | `.pax/home-assets/pax/plugins/{penny,run_summary,harness_hooks,minimax,preamble}.py` → `~/.config/pydantic-ai-pax/plugins/` |
-| Environment | `penny_pax.environment` | `~/.local/bin/penny` shim, `spinners.json`, `hooks/`, and the home-asset manifest/publisher |
+| Environment | `penny_pax.environment` | `~/.local/bin/penny-pax` shim, `spinners.json`, `hooks/`, and the home-asset manifest/publisher |
 
 ## Layout
 

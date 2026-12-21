@@ -15,7 +15,7 @@ from penny_pax import __version__
 STUB_BANNER = (
     "penny-pax {version} is a name-reservation stub.\n"
     "The Penny launcher, plugins and home environment are not migrated yet;\n"
-    "use the existing `penny` launcher until the spin-out lands."
+    "use the existing `penny-pax` home launcher until the spin-out lands."
 )
 
 

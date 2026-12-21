@@ -7,7 +7,7 @@
 
 Penny — the operator's Pax customization layer — currently lives inside
 Mahavishnu (`.pax/home-assets/pax/` plus the home-asset publisher and the
-untracked `~/.local/bin/penny` shim). It needs its own repository and a
+untracked `~/.local/bin/penny` shim, since renamed to `penny-pax`). It needs its own repository and a
 reserved PyPI name before the spin-out.
 
 At the time of writing `penny` was already registered on PyPI (unrelated
