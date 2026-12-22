@@ -5,7 +5,7 @@
 Penny-Pax is the future home of Penny — the operator's customization layer for
 `pydantic-ai-pax`: the launcher shim that monkeypatches installed Pax modules
 as they import, the drop-in plugins (`penny.py`, `run_summary.py`,
-`harness_hooks.py`, `minimax.py`, `preamble.py`), and the home environment
+`harness_hooks.py`, `minimax.py`, `preamble.py`, `kit_inbox.py`), and the home environment
 (`~/.local/bin/penny-pax` shim, `spinners.json`, `~/.config/pydantic-ai-pax/hooks/`).
 
 The launcher shim and script are `penny-pax` / `penny-pax-launch.py`, and the
